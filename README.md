@@ -4,6 +4,9 @@ Pengguna mengunggah **foto daun kopi**. Sistem mengekstrak fitur warna (setelah 
 tekstur (LBP, GLCM), dan bentuk bercak (84 angka), lalu Random Forest menebak kelasnya:
 Cercospora, Karat daun, Penggorok daun (Miner), Phoma, atau Sehat.
 
+Penjelasan lengkap alur training, cara kerja prediksi, API, dan hasil evaluasi:
+[`model/docs/cara_kerja.md`](model/docs/cara_kerja.md).
+
 ## Struktur folder (`model/`)
 
 ```
@@ -16,6 +19,7 @@ model/
 ├── antarmuka/api_citra.py   API Flask untuk Laravel (port 5002)
 ├── notebook/                notebook training Google Colab
 ├── tests/                   unit test (fitur sama dengan notebook, prediksi, API)
+├── docs/cara_kerja.md       workflow dan cara kerja model
 └── requirements.txt         versi library dipin sama dengan saat training
 ```
 
