@@ -4,3 +4,8 @@ __pycache__/
 venv/
 .DS_Store
 doc/
+.env
+*.zip
+# dataset gambar (unduh lewat notebook, jangan di-commit)
+data/gambar/
+dataset/

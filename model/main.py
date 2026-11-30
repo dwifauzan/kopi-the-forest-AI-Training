@@ -12,9 +12,11 @@
     python main.py lembar [--timpa]                  # buat lembar kasus buta untuk pakar
     python main.py impor-pakar LEMBAR.csv [--awalan BS]  # salin isian pakar ke data/kasus_uji.csv
     python main.py api [--host 127.0.0.1] [--port 5001]  # API JSON untuk frontend (docs/api.md)
+    python main.py api-citra [--host 127.0.0.1] [--port 5002]  # API klasifikasi foto daun (Random Forest)
 
 Modul ini hanya merangkai fungsi dari folder lain; logikanya ada di:
-    sistem_pakar/    basis pengetahuan, CF, DS (yang dipakai web)
+    klasifikasi_citra/  fitur citra + Random Forest (metode baru)
+    sistem_pakar/    basis pengetahuan, CF, DS (metode lama)
     antarmuka/       mode terminal dan API JSON untuk frontend
     persiapan_data/  praproses literatur dan lembar pakar
     evaluasi/        akurasi dan uji black box
@@ -145,6 +147,12 @@ def jalankan_impor(path=None, awalan=None):
         return False
 
 
+def jalankan_api_citra(host="127.0.0.1", port=5002):
+    """Jalankan API klasifikasi citra. Diimpor di sini supaya perintah lain tidak butuh Flask/scikit-learn."""
+    from antarmuka.api_citra import jalankan_server as server_citra
+    server_citra(host, port)
+
+
 def lihat_kb():
     """Cetak isi basis pengetahuan: penyakit, gejala, aturan, skala CF, dan ambang tampil."""
     kb = muat_kb()
@@ -230,6 +238,9 @@ def buat_parser():
     p = sub.add_parser("api", help="jalankan API JSON untuk frontend (docs/api.md)")
     p.add_argument("--host", default="127.0.0.1", help="0.0.0.0 supaya bisa diakses dari perangkat lain")
     p.add_argument("--port", type=int, default=5001)
+    p = sub.add_parser("api-citra", help="jalankan API klasifikasi foto daun untuk Laravel")
+    p.add_argument("--host", default="127.0.0.1", help="0.0.0.0 supaya bisa diakses dari perangkat lain")
+    p.add_argument("--port", type=int, default=5002)
     return parser
 
 
@@ -253,6 +264,7 @@ def main(argv=None):
         "lembar": lambda: jalankan_lembar(args.timpa),
         "impor-pakar": lambda: jalankan_impor(args.lembar, args.awalan),
         "api": lambda: jalankan_server(args.host, args.port),
+        "api-citra": lambda: jalankan_api_citra(args.host, args.port),
     }.get(args.perintah, menu)
     return 1 if perintah() is False else 0
 

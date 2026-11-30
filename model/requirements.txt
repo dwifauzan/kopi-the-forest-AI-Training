@@ -1,1 +1,13 @@
+# Python 3.12 (sama dengan Google Colab). scikit-learn 1.6.1 belum mendukung Python 3.13+.
 flask
+gunicorn
+
+# Library ML DIPIN sama persis dengan saat training, supaya rf_daun_kopi.joblib dimuat dengan benar.
+# scikit-learn 1.6.1: terbaca dari file model. Versi lain: perkiraan versi Colab yang cocok dengan
+# scikit-learn 1.6.1 (belum dicek dari Colab). Setelah training ulang, salin dari paket["versi_library"].
+scikit-learn==1.6.1
+numpy==2.0.2
+scipy==1.15.3
+scikit-image==0.25.2
+joblib==1.5.1
+Pillow==11.2.1
