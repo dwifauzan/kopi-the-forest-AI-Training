@@ -1,1 +1,1 @@
-"""Antarmuka pengguna di luar web. Sekarang: mode terminal (terminal.py)."""
+"""Antarmuka di luar Python: API Flask untuk Laravel (api_citra.py)."""

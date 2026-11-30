@@ -1,4 +1,4 @@
-"""Klasifikasi penyakit daun kopi dari foto: fitur citra + Random Forest (pengganti CF/DS).
+"""Klasifikasi penyakit daun kopi dari foto: fitur citra + Random Forest.
 
     from klasifikasi_citra import muat_model, prediksi, ekstrak_fitur
 
