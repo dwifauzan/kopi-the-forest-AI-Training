@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    // API klasifikasi foto daun (folder model/, python main.py api-citra)
+    'klasifikasi' => [
+        'url' => env('KLASIFIKASI_URL', 'http://127.0.0.1:5002'),
+        'token' => env('KLASIFIKASI_TOKEN'),
+    ],
+
 ];

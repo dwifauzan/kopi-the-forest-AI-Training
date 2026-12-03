@@ -40,7 +40,7 @@
                             Kemungkinan penyakit
                         </div>
 
-                        <h2 style="font:700 25px 'Playfair Display'; margin:8px 0">
+                        <h2 style="margin:8px 0">
                             {{ $item['nama'] ?? $item['kode'] ?? 'Hasil diagnosis' }}
                         </h2>
 

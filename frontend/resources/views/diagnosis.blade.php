@@ -8,8 +8,6 @@
 <div class="container">
 
     <div class="page-head">
-        <div class="eyebrow">Konsultasi tanaman</div>
-
         <h1>Diagnosis Penyakit Kopi</h1>
 
         <p>
